@@ -343,7 +343,7 @@ export default function TodayPlan() {
                     {cust?.area?.name && <span style={{ display: 'block', fontSize: '1rem', color: 'var(--text-muted)' }}>{cust.area.name}</span>}
                     {(cust?.contacts?.length ?? 0) > 0 && (
                       <div style={{ marginTop: 6, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-                        {(cust.contacts ?? []).map((c, i) => (
+                        {(cust?.contacts ?? []).map((c, i) => (
                           <div key={c.id ?? `c-${i}`} style={{ marginBottom: 2 }}>
                             {[c.name?.trim(), c.role?.trim()].filter(Boolean).join(' – ') || 'Contact'}
                           </div>
@@ -842,7 +842,6 @@ function RetailObsModal({ onSave, onClose }: { onSave: (store: string, type: str
 }
 
 function AddContactModal({
-  customerId,
   customerName,
   onSave,
   onClose,

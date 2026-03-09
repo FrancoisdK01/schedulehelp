@@ -30,7 +30,7 @@ export default function WeeklyPlanner() {
     const areaIds = selectedAreas
     const days = [0, 1, 2, 3, 4].map((i) => addDays(weekStart, i))
     Promise.all(
-      days.map((d, i) => {
+      days.map((d) => {
         const dateStr = format(d, 'yyyy-MM-dd')
         const plan = plans[dateStr]
         const excludeIds = ((plan?.items ?? []) as { customer_id?: string }[])
